@@ -1,0 +1,15 @@
+year,grp,n,share
+2018,excluded (no valid location),562,0.0844985716433619
+2019,excluded (no valid location),1030,0.154863930236055
+2020,excluded (no valid location),668,0.100436024657946
+2021,excluded (no valid location),926,0.139227183882123
+2022,excluded (no valid location),1064,0.159975943467148
+2023,excluded (no valid location),1125,0.16914749661705
+2024,excluded (no valid location),1276,0.191850849496316
+2018,included (crashes_spatial),118389,0.155338009651795
+2019,included (crashes_spatial),116734,0.153166486909195
+2020,included (crashes_spatial),91427,0.11996121437325
+2021,included (crashes_spatial),107840,0.14149668432751
+2022,included (crashes_spatial),107347,0.140849819848899
+2023,included (crashes_spatial),109627,0.143841404050185
+2024,included (crashes_spatial),110774,0.145346380839166

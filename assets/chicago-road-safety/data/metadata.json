@@ -1,0 +1,44 @@
+{
+  "source": "City of Chicago Data Portal, Traffic Crashes - Crashes (snapshot file dated 2025-11-02)",
+  "source_url": "https://data.cityofchicago.org/Transportation/Traffic-Crashes-Crashes/85ca-t3if",
+  "time_window": "2018-01-01 to 2024-12-31 (local crash time)",
+  "analysis_version": "1.0.0",
+  "generated": "2026-12-08",
+  "sample_flow": [
+    {
+      "step": "raw_file_rows",
+      "n": 998397
+    },
+    {
+      "step": "in_window_2018_2024 (crashes_core)",
+      "n": 768789
+    },
+    {
+      "step": "coord_ok",
+      "n": 762728
+    },
+    {
+      "step": "in_city",
+      "n": 762238
+    },
+    {
+      "step": "unique_community (crashes_spatial)",
+      "n": 762138
+    }
+  ],
+  "population_note": "Community map and rankings use crashes_spatial (valid coordinates inside the city boundary and in exactly one community area).",
+  "share_rule": "severe_share = severe crashes / crashes with known severity; period totals recompute the ratio from summed numerators and denominators. NA when the denominator is 0.",
+  "small_sample_threshold": 100,
+  "software": {
+    "R": "R version 4.4.3 (2025-02-28)",
+    "sf": "1.1.0",
+    "spdep": "1.4.2",
+    "WeightIt": "1.6.0"
+  },
+  "spatial": {
+    "cell_size_m": 1000,
+    "crs": "EPSG:26916",
+    "permutations": 9999,
+    "seed": 504
+  }
+}

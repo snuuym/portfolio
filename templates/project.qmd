@@ -1,0 +1,28 @@
+---
+title: "PROJECT TITLE"
+subtitle: "One-line subtitle"
+toc: true
+# Copy this file to projects/<slug>/index.qmd, fill in every field, then add the page
+# to `project.render` in _quarto.yml and a card to projects/index.qmd. Do not publish placeholders.
+---
+
+<p class="project-meta">Role: … · Data: … · Tools: … · Period: …</p>
+
+::: {.summary-box}
+**The question.** …
+
+**My work.** …
+
+**Main finding.** …
+:::
+
+## Question
+## Data and contribution
+## Key findings
+## Analysis
+## Decision implications and limits
+## Methods and evidence
+
+- Methods page: …
+- Source code (public URL): …
+- Protocol, source manifest, lock file, summary data (working links): …

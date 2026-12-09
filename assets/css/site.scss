@@ -1,0 +1,35 @@
+/*-- scss:defaults --*/
+$font-family-sans-serif: "Inter", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+$body-color: #1f2933;
+$link-color: #8c2d04;
+$font-size-base: 1.02rem;
+/*-- scss:rules --*/
+.project-card { border: 1px solid #d8dee4; border-radius: 8px; padding: 1.1rem 1.3rem; margin: 1rem 0; }
+.project-card h3 { margin-top: 0; }
+.project-meta { color: #52606d; font-size: .9rem; }
+.tag { display: inline-block; background: #f0f2f4; border-radius: 4px; padding: 0 .5rem; margin-right: .3rem; font-size: .8rem; }
+#explorer { border: 1px solid #d8dee4; border-radius: 8px; padding: 1rem; margin: 1.5rem 0; }
+#explorer .controls { display: flex; flex-wrap: wrap; gap: .8rem 1.2rem; align-items: end; margin-bottom: .8rem; }
+#explorer label, #explorer legend { font-size: .85rem; font-weight: 600; display: block; }
+#explorer fieldset { border: 0; padding: 0; margin: 0; }
+#explorer fieldset label { display: inline-block; font-weight: 400; margin-right: .8rem; }
+#explorer select, #explorer button.reset { padding: .3rem .5rem; font-size: .9rem; }
+#explorer .layout { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 1rem; }
+#ex-map { height: 520px; background: #f4f6f8; }
+#ex-legend { margin: .4rem 0; font-size: .78rem; }
+#ex-legend .lg { display: inline-block; margin-right: .7rem; white-space: nowrap; }
+#ex-legend i { display: inline-block; width: 12px; height: 12px; margin-right: 4px; border: 1px solid #999; vertical-align: -1px; }
+#ex-ranking { width: 100%; font-size: .88rem; border-collapse: collapse; }
+#ex-ranking th, #ex-ranking td { padding: .2rem .4rem; border-bottom: 1px solid #e4e7eb; text-align: left; }
+#ex-ranking caption { font-weight: 600; text-align: left; }
+#ex-ranking tr.sel { background: #fff3cd; }
+#ex-ranking button { background: none; border: 0; color: $link-color; text-decoration: underline; cursor: pointer; padding: 0; font: inherit; }
+#ex-summary dl { display: grid; grid-template-columns: 1fr auto; gap: .15rem .6rem; font-size: .88rem; }
+#ex-summary dt { font-weight: 400; } #ex-summary dd { margin: 0; text-align: right; font-weight: 600; }
+.badge { background: #fde2c8; border-radius: 4px; padding: 0 .35rem; font-size: .75rem; }
+#ex-note, #ex-unit { font-size: .8rem; color: #52606d; }
+@media (max-width: 760px) { #explorer .layout { grid-template-columns: 1fr; } #ex-map { height: 380px; } }
+figure img { max-width: 100%; height: auto; }
+.callout-limit { border-left: 4px solid #cc4c02; padding: .5rem 1rem; background: #fff8f1; margin: 1rem 0; }
+.summary-box { border: 1px solid #d8dee4; border-left: 4px solid #8c2d04; border-radius: 6px; padding: .8rem 1.1rem; margin: 0 0 1.5rem; }
+.summary-box p:last-child { margin-bottom: 0; }

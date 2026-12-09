@@ -1,0 +1,6 @@
+stage_result,n,pct
+crashes_spatial,762138,99.135
+coord_missing,6017,0.783
+outside_city,490,0.064
+no_community_match,100,0.013
+coord_zero,44,0.006

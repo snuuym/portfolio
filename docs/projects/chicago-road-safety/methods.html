@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.7.34">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Methods &amp; Data – Data Analysis Portfolio</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-c8ad9e5dbd60b7b70b38521ab19b7da4.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-4ad223b2055cdea88fe31753faa46c73.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Data Analysis Portfolio</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../projects/index.html"> 
+<span class="menu-text">Projects</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../projects/chicago-road-safety/index.html"> 
+<span class="menu-text">Chicago Road Safety</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="../../projects/chicago-road-safety/methods.html" aria-current="page"> 
+<span class="menu-text">Methods &amp; Data</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul class="collapse">
+  <li><a href="#data-source-and-snapshot" id="toc-data-source-and-snapshot" class="nav-link active" data-scroll-target="#data-source-and-snapshot">Data source and snapshot</a></li>
+  <li><a href="#sample-flow" id="toc-sample-flow" class="nav-link" data-scroll-target="#sample-flow">Sample flow</a></li>
+  <li><a href="#metric-definitions" id="toc-metric-definitions" class="nav-link" data-scroll-target="#metric-definitions">Metric definitions</a></li>
+  <li><a href="#spatial-analysis" id="toc-spatial-analysis" class="nav-link" data-scroll-target="#spatial-analysis">Spatial analysis</a></li>
+  <li><a href="#weather-study" id="toc-weather-study" class="nav-link" data-scroll-target="#weather-study">Weather study</a></li>
+  <li><a href="#reproduce" id="toc-reproduce" class="nav-link" data-scroll-target="#reproduce">Reproduce</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Methods &amp; Data</h1>
+<p class="subtitle lead">Chicago Road Safety: sample flow, definitions, spatial settings, weather design and reproduction</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="data-source-and-snapshot" class="level2">
+<h2 class="anchored" data-anchor-id="data-source-and-snapshot">Data source and snapshot</h2>
+<ul>
+<li>Crashes: City of Chicago Data Portal, <a href="https://data.cityofchicago.org/Transportation/Traffic-Crashes-Crashes/85ca-t3if/about_data">Traffic Crashes – Crashes</a>, snapshot file dated 2025-11-02 (latest record 2025-11-01). 998,397 rows, all with unique crash IDs. The snapshot is fixed; later portal data are not mixed in.</li>
+<li>Boundaries: City of Chicago city boundary and 77 community areas (portal exports, 2025-11-02). The community areas have tiny overlapping slivers, but no crash falls in an overlap.</li>
+<li>Coverage: the portal documents citywide coverage from September 2017. Data are crashes recorded under CPD jurisdiction, not all road users or all trips.</li>
+<li>Dataset pages: <a href="https://data.cityofchicago.org/d/85ca-t3if">crashes</a>, <a href="https://data.cityofchicago.org/d/qqq8-j68g">city boundary</a>, <a href="https://data.cityofchicago.org/d/igwz-8jzy">community areas</a>.</li>
+<li><a href="../../assets/chicago-road-safety/files/source_files.csv">File sizes, SHA-256 hashes and dataset links</a>. The snapshot date comes from export file names; for files without a date it cannot be independently verified.</li>
+</ul>
+</section>
+<section id="sample-flow" class="level2">
+<h2 class="anchored" data-anchor-id="sample-flow">Sample flow</h2>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Step</th>
+<th style="text-align: right;">Crashes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">raw_file_rows</td>
+<td style="text-align: right;">998,397</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">in_window_2018_2024 (crashes_core)</td>
+<td style="text-align: right;">768,789</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">coord_ok</td>
+<td style="text-align: right;">762,728</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">in_city</td>
+<td style="text-align: right;">762,238</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">unique_community (crashes_spatial)</td>
+<td style="text-align: right;">762,138</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>Exclusions at the spatial step:</p>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Result</th>
+<th style="text-align: right;">Crashes</th>
+<th style="text-align: right;">% of window</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">crashes_spatial</td>
+<td style="text-align: right;">762,138</td>
+<td style="text-align: right;">99.135</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">coord_missing</td>
+<td style="text-align: right;">6,017</td>
+<td style="text-align: right;">0.783</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">outside_city</td>
+<td style="text-align: right;">490</td>
+<td style="text-align: right;">0.064</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">no_community_match</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">0.013</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">coord_zero</td>
+<td style="text-align: right;">44</td>
+<td style="text-align: right;">0.006</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>Times are the recorded local clock time and are compared as wall-clock values (no time-zone conversion), so daylight-saving transitions cannot create missing timestamps. Coordinates are WGS84 and are projected to NAD83 / UTM zone 16N (EPSG:26916, metres) for every distance and area computation. The 762,138 matched crashes agree 100% with the community assigned by the earlier cleaned file for the same crash IDs; 270 records that file assigned a community fall outside the strict city boundary and are excluded here.</p>
+<p>Records excluded for location (0.9% of the window, mostly missing coordinates) have a severe share of 1.6% against 1.9% for included records, so selective missingness cannot be ruled out.</p>
+</section>
+<section id="metric-definitions" class="level2">
+<h2 class="anchored" data-anchor-id="metric-definitions">Metric definitions</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Metric</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>crash_count</code></td>
+<td>Unique crash IDs (crashes, not vehicles or people)</td>
+</tr>
+<tr class="even">
+<td><code>severe_flag</code></td>
+<td><code>INJURIES_FATAL &gt; 0</code> or <code>INJURIES_INCAPACITATING &gt; 0</code></td>
+</tr>
+<tr class="odd">
+<td><code>severity_known</code></td>
+<td>A field is valid and &gt; 0, or both are valid and 0</td>
+</tr>
+<tr class="even">
+<td><code>severe_share</code></td>
+<td>severe crashes / crashes with known severity; NA if the denominator is 0</td>
+</tr>
+<tr class="odd">
+<td><code>severity_unknown_count</code></td>
+<td>Crashes whose severity cannot be determined (not counted as safe)</td>
+</tr>
+<tr class="even">
+<td><code>small_sample</code></td>
+<td>Fewer than 100 known-severity crashes; excluded from share rankings (a display rule, not a statistical guarantee)</td>
+</tr>
+</tbody>
+</table>
+<p>Intervals on shares are Wilson 95% intervals. They are descriptive and ignore correlation between crashes.</p>
+</section>
+<section id="spatial-analysis" class="level2">
+<h2 class="anchored" data-anchor-id="spatial-analysis">Spatial analysis</h2>
+<ul>
+<li>Grid: 1,000 m squares in EPSG:26916 from a fixed origin shared with the 500 m and 2,000 m grids. All 716 cells intersecting the city are kept, including 54 with zero crashes. Every crash is assigned to exactly one cell and cell totals reconcile with the point total in every run.</li>
+<li>Statistic: Getis-Ord Gi* (self included) on <code>severe_crash_count</code>, binary weights for neighbours within 1.5 × cell size, <code>spdep::localG_perm</code>, 9,999 permutations, seed 504, two-sided simulated <em>p</em>-values.</li>
+<li>Multiple testing: Benjamini–Hochberg across testable cells in each run, <code>q &lt; 0.05</code>. This is exploratory inference under the chosen neighbourhood and permutation null; BH is not guaranteed exact under arbitrary spatial dependence.</li>
+<li>Sensitivity runs:</li>
+</ul>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 6%">
+<col style="width: 9%">
+<col style="width: 4%">
+<col style="width: 3%">
+<col style="width: 4%">
+<col style="width: 11%">
+<col style="width: 15%">
+<col style="width: 24%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">run_id</th>
+<th style="text-align: right;">n_cells</th>
+<th style="text-align: right;">n_testable</th>
+<th style="text-align: right;">high</th>
+<th style="text-align: right;">low</th>
+<th style="text-align: right;">ns</th>
+<th style="text-align: right;">not_testable</th>
+<th style="text-align: right;">jaccard_with_main</th>
+<th style="text-align: right;">share_of_main_high_retained</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">main_1000_2018-2024</td>
+<td style="text-align: right;">716</td>
+<td style="text-align: right;">716</td>
+<td style="text-align: right;">63</td>
+<td style="text-align: right;">129</td>
+<td style="text-align: right;">524</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">1.00</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">sens_1000_2022-2024</td>
+<td style="text-align: right;">716</td>
+<td style="text-align: right;">716</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">115</td>
+<td style="text-align: right;">541</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.86</td>
+<td style="text-align: right;">0.90</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">sens_1000_interior_only</td>
+<td style="text-align: right;">488</td>
+<td style="text-align: right;">486</td>
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">61</td>
+<td style="text-align: right;">398</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.45</td>
+<td style="text-align: right;">0.45</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">sens_2000_2018-2024</td>
+<td style="text-align: right;">202</td>
+<td style="text-align: right;">202</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">156</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.51</td>
+<td style="text-align: right;">0.79</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">sens_500_2018-2024</td>
+<td style="text-align: right;">2650</td>
+<td style="text-align: right;">2650</td>
+<td style="text-align: right;">129</td>
+<td style="text-align: right;">309</td>
+<td style="text-align: right;">2212</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.42</td>
+<td style="text-align: right;">0.45</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>Overlap with the main result is measured on a common 250 m grid of points, so different grids are compared by area, not by row. “Retained” is the share of the main high-value area that is also high in that run.</p>
+</section>
+<section id="weather-study" class="level2">
+<h2 class="anchored" data-anchor-id="weather-study">Weather study</h2>
+<p>The covariates, method and sensitivity analyses were written down before any <strong>adjusted</strong> estimate was computed (<a href="../../assets/chicago-road-safety/files/analysis_protocol.txt">analysis protocol</a>). This is not a pre-registration: the unadjusted severe share by weather category had already been printed during the data audit, and there is no time-stamped record that a third party could verify.</p>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Step</th>
+<th style="text-align: right;">Crashes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">crashes_spatial</td>
+<td style="text-align: right;">762,138</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">RAIN or CLEAR</td>
+<td style="text-align: right;">662,148</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">severity known (analysis cohort)</td>
+<td style="text-align: right;">660,686</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">group</th>
+<th style="text-align: right;">n</th>
+<th style="text-align: right;">severe_events</th>
+<th style="text-align: right;">severe_share</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">CLEAR</td>
+<td style="text-align: right;">595,509</td>
+<td style="text-align: right;">11,758</td>
+<td style="text-align: right;">0.0197</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">RAIN</td>
+<td style="text-align: right;">65,177</td>
+<td style="text-align: right;">1,440</td>
+<td style="text-align: right;">0.0221</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<ul>
+<li>Exposure: weather category recorded by the reporting officer, <code>RAIN</code> (1) vs <code>CLEAR</code> (0). Outcome: <code>severe_flag</code>. Other weather categories and unknown severity are excluded.</li>
+<li>Measurement limit: the portal notes that weather, road condition and speed limit are entered by the officer from the best information available at the time. Misclassified weather or covariates are not corrected, and the direction of any resulting bias is unknown.</li>
+<li>Covariates: community area, year, month, weekday, hour band, speed-limit band, trafficway group, chosen from the DAG. Road-surface condition, lighting, crash type, damage and tow fields are not used because they can be affected by weather or are outcomes.</li>
+<li>Model: logistic propensity model; ATE weights <code>T/e + (1−T)/(1−e)</code> (IPW, not matching).</li>
+<li>Uncertainty: percentile intervals from a bootstrap that resamples calendar dates and re-fits the propensity model in every replicate (500 requested per scenario; main run: 0 errors, 0 non-converged, 0 non-finite).</li>
+</ul>
+<p>Weight diagnostics:</p>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 6%">
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 6%">
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 17%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">group</th>
+<th style="text-align: right;">n</th>
+<th style="text-align: right;">events</th>
+<th style="text-align: right;">ess</th>
+<th style="text-align: right;">ess_ratio</th>
+<th style="text-align: right;">w_p50</th>
+<th style="text-align: right;">w_p99</th>
+<th style="text-align: right;">w_max</th>
+<th style="text-align: right;">ps_min</th>
+<th style="text-align: right;">ps_max</th>
+<th style="text-align: right;">extreme_w_share</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">CLEAR</td>
+<td style="text-align: right;">595509</td>
+<td style="text-align: right;">11758</td>
+<td style="text-align: right;">594316.88</td>
+<td style="text-align: right;">0.998</td>
+<td style="text-align: right;">1.099</td>
+<td style="text-align: right;">1.263</td>
+<td style="text-align: right;">1.542</td>
+<td style="text-align: right;">0.020</td>
+<td style="text-align: right;">0.351</td>
+<td style="text-align: right;">0.00</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">RAIN</td>
+<td style="text-align: right;">65177</td>
+<td style="text-align: right;">1440</td>
+<td style="text-align: right;">55848.45</td>
+<td style="text-align: right;">0.857</td>
+<td style="text-align: right;">9.209</td>
+<td style="text-align: right;">23.379</td>
+<td style="text-align: right;">42.422</td>
+<td style="text-align: right;">0.024</td>
+<td style="text-align: right;">0.355</td>
+<td style="text-align: right;">0.42</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>Estimates (percentage points, rain minus clear):</p>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 15%">
+<col style="width: 7%">
+<col style="width: 6%">
+<col style="width: 7%">
+<col style="width: 10%">
+<col style="width: 11%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 9%">
+<col style="width: 10%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">scenario</th>
+<th style="text-align: right;">n</th>
+<th style="text-align: right;">n_rain</th>
+<th style="text-align: right;">n_clear</th>
+<th style="text-align: right;">events_rain</th>
+<th style="text-align: right;">events_clear</th>
+<th style="text-align: right;">raw_diff_pp</th>
+<th style="text-align: right;">adj_diff_pp</th>
+<th style="text-align: right;">adj_ci_low</th>
+<th style="text-align: right;">adj_ci_high</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">main</td>
+<td style="text-align: right;">660,686</td>
+<td style="text-align: right;">65,177</td>
+<td style="text-align: right;">595,509</td>
+<td style="text-align: right;">1,440</td>
+<td style="text-align: right;">11,758</td>
+<td style="text-align: right;">0.235</td>
+<td style="text-align: right;">0.065</td>
+<td style="text-align: right;">-0.062</td>
+<td style="text-align: right;">0.204</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">trim_1_99</td>
+<td style="text-align: right;">660,686</td>
+<td style="text-align: right;">65,177</td>
+<td style="text-align: right;">595,509</td>
+<td style="text-align: right;">1,440</td>
+<td style="text-align: right;">11,758</td>
+<td style="text-align: right;">0.235</td>
+<td style="text-align: right;">0.069</td>
+<td style="text-align: right;">-0.044</td>
+<td style="text-align: right;">0.193</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">complete_records</td>
+<td style="text-align: right;">652,687</td>
+<td style="text-align: right;">64,543</td>
+<td style="text-align: right;">588,144</td>
+<td style="text-align: right;">1,431</td>
+<td style="text-align: right;">11,655</td>
+<td style="text-align: right;">0.235</td>
+<td style="text-align: right;">0.065</td>
+<td style="text-align: right;">-0.071</td>
+<td style="text-align: right;">0.195</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">period_2018_2019</td>
+<td style="text-align: right;">205,886</td>
+<td style="text-align: right;">21,804</td>
+<td style="text-align: right;">184,082</td>
+<td style="text-align: right;">541</td>
+<td style="text-align: right;">3,436</td>
+<td style="text-align: right;">0.615</td>
+<td style="text-align: right;">0.509</td>
+<td style="text-align: right;">0.293</td>
+<td style="text-align: right;">0.771</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">period_2022_2024</td>
+<td style="text-align: right;">280,239</td>
+<td style="text-align: right;">28,115</td>
+<td style="text-align: right;">252,124</td>
+<td style="text-align: right;">550</td>
+<td style="text-align: right;">4,825</td>
+<td style="text-align: right;">0.043</td>
+<td style="text-align: right;">-0.166</td>
+<td style="text-align: right;">-0.349</td>
+<td style="text-align: right;">0.020</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>Interpretation status <strong>A</strong>: diagnostics are acceptable, so an adjusted association is reported, but the causal reading is limited by selection into the recorded-crash sample and unobserved exposure and behaviour. The two period estimates differ in sign, so a single pooled number should not be read as a stable effect.</p>
+</section>
+<section id="reproduce" class="level2">
+<h2 class="anchored" data-anchor-id="reproduce">Reproduce</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> <span class="at">-e</span> <span class="st">'renv::restore()'</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> scripts/run_all.R <span class="at">--stage</span> all    <span class="co"># needs config/local.yml pointing to the raw files</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> scripts/check_results.R</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> render</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>These commands run at the root of the <a href="https://github.com/snuuym/portfolio">source repository</a>. The raw 600 MB crash file is not part of it; download it from the dataset pages above. Package versions are in the <a href="../../assets/chicago-road-safety/files/renv-lock.json">lock file</a>; <code>sf</code> also needs GDAL/GEOS/PROJ.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+        const codeEl = trigger.previousElementSibling.cloneNode(true);
+        for (const childEl of codeEl.children) {
+          if (isCodeAnnotation(childEl)) {
+            childEl.remove();
+          }
+        }
+        return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Built with Quarto. Source data: City of Chicago Data Portal.</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

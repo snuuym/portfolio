@@ -1,0 +1,106 @@
+---
+title: "Methods & Data"
+subtitle: "Chicago Road Safety: sample flow, definitions, spatial settings, weather design and reproduction"
+toc: true
+---
+
+```{r setup}
+library(data.table); library(jsonlite); library(knitr)
+E <- "../../evidence/chicago-road-safety/"; D <- "../../assets/chicago-road-safety/data/"
+wr <- fromJSON(paste0(D, "weather_results.json")); we0 <- fread(paste0(E, "weather_effects.csv"))
+stopifnot("天气状态不是 A：本页文字按状态 A 撰写，须按提案 6.4 改写后再渲染" = wr$interpretation_status == "A")
+boot_note <- if ("boot_nonconverged" %in% names(we0)) sprintf("%d requested per scenario; main run: %d errors, %d non-converged, %d non-finite", we0$boot_requested[1], we0$boot_errors[1], we0$boot_nonconverged[1], we0$boot_nonfinite[1]) else
+  "500 requested per scenario; none raised an error, but convergence was not recorded for each fit"
+```
+
+## Data source and snapshot
+
+- Crashes: City of Chicago Data Portal, [Traffic Crashes – Crashes](https://data.cityofchicago.org/Transportation/Traffic-Crashes-Crashes/85ca-t3if/about_data), snapshot file dated 2025-11-02 (latest record 2025-11-01). 998,397 rows, all with unique crash IDs. The snapshot is fixed; later portal data are not mixed in.
+- Boundaries: City of Chicago city boundary and 77 community areas (portal exports, 2025-11-02). The community areas have tiny overlapping slivers, but no crash falls in an overlap.
+- Coverage: the portal documents citywide coverage from September 2017. Data are crashes recorded under CPD jurisdiction, not all road users or all trips.
+- Dataset pages: [crashes](https://data.cityofchicago.org/d/85ca-t3if), [city boundary](https://data.cityofchicago.org/d/qqq8-j68g), [community areas](https://data.cityofchicago.org/d/igwz-8jzy).
+- [File sizes, SHA-256 hashes and dataset links](../../assets/chicago-road-safety/files/source_files.csv). The snapshot date comes from export file names; for files without a date it cannot be independently verified.
+
+## Sample flow
+
+```{r flow}
+kable(fread(paste0(E, "sample_flow.csv")), col.names = c("Step", "Crashes"), format.args = list(big.mark = ","))
+```
+
+Exclusions at the spatial step:
+
+```{r excl}
+kable(fread(paste0(E, "exclusions_spatial.csv")), col.names = c("Result", "Crashes", "% of window"), format.args = list(big.mark = ","))
+```
+
+Times are the recorded local clock time and are compared as wall-clock values (no time-zone conversion), so daylight-saving transitions cannot create missing timestamps. Coordinates are WGS84 and are projected to NAD83 / UTM zone 16N (EPSG:26916, metres) for every distance and area computation. The 762,138 matched crashes agree 100% with the community assigned by the earlier cleaned file for the same crash IDs; 270 records that file assigned a community fall outside the strict city boundary and are excluded here.
+
+Records excluded for location (0.9% of the window, mostly missing coordinates) have a severe share of 1.6% against 1.9% for included records, so selective missingness cannot be ruled out.
+
+## Metric definitions
+
+| Metric | Definition |
+|---|---|
+| `crash_count` | Unique crash IDs (crashes, not vehicles or people) |
+| `severe_flag` | `INJURIES_FATAL > 0` or `INJURIES_INCAPACITATING > 0` |
+| `severity_known` | A field is valid and > 0, or both are valid and 0 |
+| `severe_share` | severe crashes / crashes with known severity; NA if the denominator is 0 |
+| `severity_unknown_count` | Crashes whose severity cannot be determined (not counted as safe) |
+| `small_sample` | Fewer than 100 known-severity crashes; excluded from share rankings (a display rule, not a statistical guarantee) |
+
+Intervals on shares are Wilson 95% intervals. They are descriptive and ignore correlation between crashes.
+
+## Spatial analysis
+
+- Grid: 1,000 m squares in EPSG:26916 from a fixed origin shared with the 500 m and 2,000 m grids. All 716 cells intersecting the city are kept, including 54 with zero crashes. Every crash is assigned to exactly one cell and cell totals reconcile with the point total in every run.
+- Statistic: Getis-Ord Gi* (self included) on `severe_crash_count`, binary weights for neighbours within 1.5 × cell size, `spdep::localG_perm`, 9,999 permutations, seed 504, two-sided simulated *p*-values.
+- Multiple testing: Benjamini–Hochberg across testable cells in each run, `q < 0.05`. This is exploratory inference under the chosen neighbourhood and permutation null; BH is not guaranteed exact under arbitrary spatial dependence.
+- Sensitivity runs:
+
+```{r sens}
+sm <- fread(paste0(E, "spatial_run_summary.csv")); st <- fread(paste0(E, "spatial_stability.csv"))
+kable(merge(sm, st[, .(run_id, jaccard_with_main = round(jaccard_with_main, 2), share_of_main_high_retained = round(share_of_main_high_retained, 2))], by = "run_id"))
+```
+
+Overlap with the main result is measured on a common 250 m grid of points, so different grids are compared by area, not by row. "Retained" is the share of the main high-value area that is also high in that run.
+
+## Weather study
+
+The covariates, method and sensitivity analyses were written down before any **adjusted** estimate was computed ([analysis protocol](../../assets/chicago-road-safety/files/analysis_protocol.txt)). This is not a pre-registration: the unadjusted severe share by weather category had already been printed during the data audit, and there is no time-stamped record that a third party could verify.
+
+```{r cohort}
+kable(fread(paste0(E, "weather_cohort_flow.csv")), col.names = c("Step", "Crashes"), format.args = list(big.mark = ","))
+kable(fread(paste0(E, "weather_group_counts.csv")), digits = 4, format.args = list(big.mark = ","))
+```
+
+- Exposure: weather category recorded by the reporting officer, `RAIN` (1) vs `CLEAR` (0). Outcome: `severe_flag`. Other weather categories and unknown severity are excluded.
+- Measurement limit: the portal notes that weather, road condition and speed limit are entered by the officer from the best information available at the time. Misclassified weather or covariates are not corrected, and the direction of any resulting bias is unknown.
+- Covariates: community area, year, month, weekday, hour band, speed-limit band, trafficway group, chosen from the DAG. Road-surface condition, lighting, crash type, damage and tow fields are not used because they can be affected by weather or are outcomes.
+- Model: logistic propensity model; ATE weights `T/e + (1−T)/(1−e)` (IPW, not matching).
+- Uncertainty: percentile intervals from a bootstrap that resamples calendar dates and re-fits the propensity model in every replicate (`r boot_note`).
+
+Weight diagnostics:
+
+```{r wdiag}
+kable(fread(paste0(E, "weather_weight_diagnostics.csv")), digits = 3)
+```
+
+Estimates (percentage points, rain minus clear):
+
+```{r eff}
+we <- fread(paste0(E, "weather_effects.csv"))
+kable(we[, .(scenario, n, n_rain, n_clear, events_rain, events_clear, raw_diff_pp, adj_diff_pp, adj_ci_low, adj_ci_high)], digits = 3, format.args = list(big.mark = ","))
+```
+
+Interpretation status **`r wr$interpretation_status`**: diagnostics are acceptable, so an adjusted association is reported, but the causal reading is limited by selection into the recorded-crash sample and unobserved exposure and behaviour. The two period estimates differ in sign, so a single pooled number should not be read as a stable effect.
+
+## Reproduce
+
+```bash
+Rscript -e 'renv::restore()'
+Rscript scripts/run_all.R --stage all    # needs config/local.yml pointing to the raw files
+Rscript scripts/check_results.R
+quarto render
+```
+
+These commands run at the root of the [source repository](https://github.com/snuuym/portfolio). The raw 600 MB crash file is not part of it; download it from the dataset pages above. Package versions are in the [lock file](../../assets/chicago-road-safety/files/renv-lock.json); `sf` also needs GDAL/GEOS/PROJ.

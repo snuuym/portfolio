@@ -1,0 +1,9 @@
+metric_key,definition
+crash_count,唯一 CRASH_RECORD_ID 数（起）
+severe_flag,INJURIES_FATAL>0 或 INJURIES_INCAPACITATING>0
+severity_known,任一字段有效且>0，或两者有效且均为0；否则未知
+severe_crash_count,severe_flag==1 的事故数（事故数，非人数）
+severity_known_count,严重伤亡结局已知的事故数（占比分母）
+severe_share,severe_crash_count/severity_known_count，分母0时 NA
+severity_unknown_count,结局无法判定的事故数，不计作安全事故
+recorded_severe_coverage,P1 才使用，首版未实现

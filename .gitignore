@@ -1,0 +1,20 @@
+.DS_Store
+.Rproj.user/
+.Rhistory
+.RData
+config/local.yml
+work/
+renv/library/
+renv/staging/
+renv/sandbox/
+*.csv.gz
+/_freeze/
+/.quarto/
+# 内部记录与个人材料，不公开
+plans/chicago-road-safety/*
+!plans/chicago-road-safety/analysis_protocol_public.md
+scripts/task.py
+evidence/chicago-road-safety/career_materials.md
+evidence/chicago-road-safety/legacy_audit.md
+evidence/chicago-road-safety/release_notes.md
+evidence/chicago-road-safety/release_review.md

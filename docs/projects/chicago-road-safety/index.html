@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.7.34">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Chicago Road Safety: Spatial Patterns and Weather Analysis – Data Analysis Portfolio</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-c8ad9e5dbd60b7b70b38521ab19b7da4.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-4ad223b2055cdea88fe31753faa46c73.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Data Analysis Portfolio</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../projects/index.html"> 
+<span class="menu-text">Projects</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="../../projects/chicago-road-safety/index.html" aria-current="page"> 
+<span class="menu-text">Chicago Road Safety</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../projects/chicago-road-safety/methods.html"> 
+<span class="menu-text">Methods &amp; Data</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul class="collapse">
+  <li><a href="#questions" id="toc-questions" class="nav-link active" data-scroll-target="#questions">Questions</a></li>
+  <li><a href="#data-and-scope" id="toc-data-and-scope" class="nav-link" data-scroll-target="#data-and-scope">Data and scope</a></li>
+  <li><a href="#key-findings" id="toc-key-findings" class="nav-link" data-scroll-target="#key-findings">Key findings</a></li>
+  <li><a href="#community-explorer" id="toc-community-explorer" class="nav-link" data-scroll-target="#community-explorer">Community explorer</a></li>
+  <li><a href="#spatial-clustering" id="toc-spatial-clustering" class="nav-link" data-scroll-target="#spatial-clustering">Spatial clustering</a></li>
+  <li><a href="#weather-rain-versus-clear" id="toc-weather-rain-versus-clear" class="nav-link" data-scroll-target="#weather-rain-versus-clear">Weather: rain versus clear</a></li>
+  <li><a href="#decision-implications" id="toc-decision-implications" class="nav-link" data-scroll-target="#decision-implications">Decision implications</a></li>
+  <li><a href="#methods-and-evidence" id="toc-methods-and-evidence" class="nav-link" data-scroll-target="#methods-and-evidence">Methods and evidence</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Chicago Road Safety: Spatial Patterns and Weather Analysis</h1>
+<p class="subtitle lead">Where recorded crashes and severe-injury crashes cluster, and what a rain-versus-clear comparison can and cannot say</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p class="project-meta">
+Data: City of Chicago Traffic Crashes (snapshot 2025-11-02), crashes 2018–2024 · Tools: R (sf, spdep, WeightIt), Quarto, Leaflet · Solo redo of a school project
+</p>
+<div class="summary-box">
+<p><strong>The question.</strong> Where in Chicago should a safety team look first for crashes with fatal or incapacitating injuries, and do recorded crashes differ in severity between rain and clear weather?</p>
+<p><strong>My work.</strong> In this solo redo of a school project I rebuilt the data from raw records, tested for severe-crash clusters with sensitivity checks, designed and diagnosed a rain-versus-clear comparison, and built an interactive map.</p>
+<p><strong>Main finding.</strong> Severe crashes cluster on the West Side, downtown and part of the South Side; after adjustment, the rain–clear difference in severe share is small and not distinguishable from zero.</p>
+</div>
+<section id="questions" class="level2">
+<h2 class="anchored" data-anchor-id="questions">Questions</h2>
+<ol type="1">
+<li>How are recorded crashes, and crashes with a fatal or incapacitating injury, distributed across Chicago?</li>
+<li>Do severe crashes form local clusters, and do those clusters survive changes of grid size, time window and boundary handling?</li>
+<li>Among recorded crashes, how does the share of severe crashes differ between rain and clear weather after adjusting for observed differences, and what stays unidentified?</li>
+<li>For a team choosing where to investigate first, what do volume, severe count and severe share each say?</li>
+</ol>
+</section>
+<section id="data-and-scope" class="level2">
+<h2 class="anchored" data-anchor-id="data-and-scope">Data and scope</h2>
+<p>The data are crashes recorded by the Chicago Police Department within its jurisdiction. They describe <em>recorded</em> crashes, not all road use. The window is 2018-01-01 to 2024-12-31 (local crash time): <span data-claim="C01">768,789</span> crashes. Records without valid coordinates, outside the city boundary, or outside every community area are dropped, leaving <span data-claim="C02">762,138</span> (99.1%). Every map and ranking uses this population.</p>
+<p>A <strong>severe crash</strong> has at least one fatal or incapacitating injury. Towing is not treated as severity. Of the 762,138 crashes, <span data-claim="C03">14,339</span> are severe, <span data-claim="C04">760,381</span> have a known severity, and <span data-claim="C05">1,757</span> have unknown severity; unknown is never counted as “not severe”.</p>
+<p>This is a redo of a school project, done this time as solo work, starting again from the raw file. Several earlier choices were replaced: a strict city-boundary clip, a 1 km grid measured in metres, a fatal/incapacitating outcome instead of “injury or tow”, and an explicit identification analysis for weather. Details are on the <a href="../../projects/chicago-road-safety/methods.html">Methods &amp; Data</a> page.</p>
+</section>
+<section id="key-findings" class="level2">
+<h2 class="anchored" data-anchor-id="key-findings">Key findings</h2>
+<ul>
+<li><strong>Volume and severity rank differently.</strong> Austin has the most crashes (<span data-claim="C06">36,635</span>) and the most severe crashes (<span data-claim="C07">764</span>). Among community areas with at least 100 known-severity crashes, the highest severe shares are in Burnside (<span data-claim="C08">3.7%</span>, 650 crashes) and Oakland; the lowest is in Beverly (<span data-claim="C09">1.0%</span>).</li>
+<li><strong>Severe crashes cluster in a few places.</strong> On a 1 km grid, <span data-claim="C10">63</span> of 716 cells are high-value Gi* clusters (BH <em>q</em> &lt; 0.05): a West Side belt (the Garfield Parks, Humboldt Park, Near West Side), a downtown belt (Loop, Near North Side) and a South Side group (Greater Grand Crossing, Chatham). The footprint is sensitive to grid size; the recent window reproduces <span data-claim="C11">90%</span> of the main high-value area.</li>
+<li><strong>Rain shows a small raw difference that mostly disappears after adjustment.</strong> Rain crashes are severe <span data-claim="C13">2.21</span>% of the time against <span data-claim="C14">1.97</span>% for clear, a raw gap of <span data-claim="C15">+0.23</span> percentage points (95% CI +0.10 to +0.37). After IPW the gap is <span data-claim="C16">+0.06</span> pp (<span data-claim="C17">-0.06</span> to <span data-claim="C18">+0.20</span>), which includes zero. The sign differs between 2018–2019 (<span data-claim="C19">+0.51</span> pp) and 2022–2024 (<span data-claim="C20">-0.17</span> pp).</li>
+</ul>
+</section>
+<section id="community-explorer" class="level2">
+<h2 class="anchored" data-anchor-id="community-explorer">Community explorer</h2>
+<p>Choose a year and a metric, then click a community on the map, pick one from the list, or select a row in the ranking table. The default is 2024 crash counts.</p>
+<link rel="stylesheet" href="../../assets/vendor/leaflet/leaflet.css">
+<div id="explorer" data-base="../../assets/chicago-road-safety/data/">
+<div class="controls">
+<div>
+<label for="ex-period">Period</label><select id="ex-period"><option value="2024">2024</option></select>
+</div>
+<fieldset>
+<legend>Metric</legend> <label><input type="radio" name="ex-metric" value="crash_count" checked=""> Total crashes</label> <label><input type="radio" name="ex-metric" value="severe_crash_count"> Severe crashes</label> <label><input type="radio" name="ex-metric" value="severe_share"> Severe share</label>
+</fieldset>
+<div>
+<label for="ex-community">Community area</label><select id="ex-community"><option value="">None selected</option></select>
+</div>
+<button type="button" class="reset" id="ex-reset">
+Reset
+</button>
+</div>
+<h4 id="ex-title" class="anchored">
+</h4>
+<p id="ex-unit">
+</p>
+<p id="ex-error" role="alert" hidden="">
+</p>
+<div class="layout">
+<div>
+<div id="ex-map" aria-label="Map of Chicago community areas">
+
+</div>
+<div id="ex-legend">
+
+</div>
+</div>
+<div>
+<div id="ex-summary" aria-live="polite">
+
+</div>
+<table id="ex-ranking">
+</table>
+<p id="ex-note">
+</p>
+</div>
+</div>
+<div id="ex-fallback">
+<img src="../../assets/chicago-road-safety/figures/v01_fallback_2024_crashes.png" alt="Static map of Chicago community areas shaded by 2024 crash count; the Near West Side, Austin, Near North Side and Loop have the most crashes." style="max-width:420px">
+</div>
+</div>
+<script src="../../assets/vendor/leaflet/leaflet.js"></script>
+<script src="../../assets/js/chicago-explorer.js"></script>
+<p>Ratios use only crashes with known severity as the denominator; for multi-year periods they are recomputed from summed counts. Counts are not adjusted for traffic volume, population or road length, so a high count does not mean a higher risk per trip.</p>
+</section>
+<section id="spatial-clustering" class="level2">
+<h2 class="anchored" data-anchor-id="spatial-clustering">Spatial clustering</h2>
+<div id="fig-gi" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-gi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../../assets/chicago-road-safety/figures/v02_gistar_main.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-gi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Severe-crash hot spots from a Getis-Ord Gi* analysis on a 1 km grid, 2018–2024. Three red high-value areas lie on the West Side, downtown and the South Side; blue low-value areas lie at the O’Hare and far southeast edges.
+</figcaption>
+</figure>
+</div>
+<p>The statistic is Gi* on severe-crash counts per 1 km cell, with neighbours within 1.5 km and 9,999 conditional permutations. Two-sided <em>p</em>-values are adjusted with Benjamini–Hochberg across 716 testable cells. Because the statistic describes where severe-crash <em>counts</em> are unusually high, it reflects crash burden: it is not exposure-adjusted risk, and it does not identify why crashes occur there. “No significant cluster” does not mean safe.</p>
+<div id="fig-sens" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-sens-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../../assets/chicago-road-safety/figures/v03_sensitivity.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-sens-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Five small maps showing the same cluster analysis with 500 m, 1 km and 2 km grids, a 2022–2024 window and boundary cells dropped.
+</figcaption>
+</figure>
+</div>
+<p>The West Side–downtown and South Side clusters appear under every specification, but their footprint changes (<a href="#fig-sens" class="quarto-xref">Figure&nbsp;2</a>). The 2 km grid merges the West Side and downtown into one block; the 500 m grid fragments them. Only <span data-claim="C12">45%</span> of the main high-value area stays high at 500 m, so fine-grained claims about specific blocks are not supported by this analysis. Dropping boundary cells removes many high-value cells along the lake shore, which explains part of that comparison’s lower overlap.</p>
+</section>
+<section id="weather-rain-versus-clear" class="level2">
+<h2 class="anchored" data-anchor-id="weather-rain-versus-clear">Weather: rain versus clear</h2>
+<p>The comparison is rain against clear weather only; snow, fog, cloud and unknown weather are excluded rather than merged. Weather is the category the reporting officer recorded, so some crashes may be misclassified. The outcome is the severe-crash share. Covariates, method and sensitivity checks were <a href="../../assets/chicago-road-safety/files/analysis_protocol.txt">written down</a> before any adjusted estimate, although the unadjusted shares had already been seen.</p>
+<div id="fig-dag" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-dag-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../../assets/chicago-road-safety/figures/dag.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-dag-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: Directed graph. Place, season, weekday, hour, speed limit and road type (X) affect rain (T) and injury (Y); T affects Y. Crash occurrence and recording (S) is affected by T, X, Y and unobserved factors U.
+</figcaption>
+</figure>
+</div>
+<p>Only recorded crashes (S = 1) are observed (<a href="#fig-dag" class="quarto-xref">Figure&nbsp;3</a>). If rain changes how many crashes happen or get recorded, comparing rain and clear <em>within</em> crashes can be biased, and weighting on observed covariates cannot remove that. Traffic volume and driver behaviour are not in the data. The strongest defensible reading is therefore an <strong>adjusted association within recorded crashes</strong>, not the effect of rain on injury.</p>
+<p>Weights come from a logistic propensity model for rain (community area, year, month, weekday, hour band, speed-limit band, trafficway type) with inverse-probability (ATE) weights.</p>
+<div id="fig-ps" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ps-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../../assets/chicago-road-safety/figures/v05_overlap.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ps-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: Density of estimated probability of rain for rain and clear crashes; the two distributions overlap across the whole range.
+</figcaption>
+</figure>
+</div>
+<div id="fig-bal" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-bal-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../../assets/chicago-road-safety/figures/v06_balance.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bal-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5: Dot plot of the largest standardized mean difference per covariate before and after weighting; all weighted values are below the 0.1 target.
+</figcaption>
+</figure>
+</div>
+<p>Diagnostics passed the pre-set criteria: the two groups overlap (<a href="#fig-ps" class="quarto-xref">Figure&nbsp;4</a>), every covariate is balanced to a standardized difference of at most <span data-claim="C21">0.026</span> after weighting (<a href="#fig-bal" class="quarto-xref">Figure&nbsp;5</a>), and the effective sample size is <span data-claim="C22">86</span>% (rain) and 100% (clear) of the actual sample. Passing these checks shows balance on the <em>measured</em> covariates, not absence of confounding.</p>
+<div id="fig-eff" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-eff-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../../assets/chicago-road-safety/figures/v07_effects.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-eff-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6: Point-and-interval chart of rain-minus-clear differences in severe-crash share, in percentage points: raw, adjusted, trimmed, complete records, 2018–2019 and 2022–2024.
+</figcaption>
+</figure>
+</div>
+<p>The adjusted difference is +0.06 pp with a date-clustered 95% interval from -0.06 to +0.20 (<a href="#fig-eff" class="quarto-xref">Figure&nbsp;6</a>; the propensity model is re-estimated in each resample; 500 resamples used; 0 errors, 0 non-converged, 0 non-finite). Trimming weights or keeping only complete records changes little. By period the picture reverses: higher severe share in rain in 2018–2019, and a lower, imprecise estimate in 2022–2024. The data do not show a stable rain effect on the severe share.</p>
+<div class="callout-limit">
+<strong>What this does not show.</strong> It does not show that rain makes crashes more or less severe, how many severe crashes dry weather would avoid, or anything about all trips. Answering those needs exposure data and non-crash time periods, which are outside this dataset.
+</div>
+</section>
+<section id="decision-implications" class="level2">
+<h2 class="anchored" data-anchor-id="decision-implications">Decision implications</h2>
+<ul>
+<li><strong>For targeting investigation, use more than one lens.</strong> Volume (Austin, Near West Side, Near North Side) and severe share (Burnside, Oakland, the Garfield Parks) point to different places; the Gi* clusters add a spatial view that is not tied to community boundaries.</li>
+<li><strong>Treat clusters as a screening layer.</strong> Combine them with road, speed and exposure data before recommending an intervention.</li>
+<li><strong>Do not use the weather result to prioritise a place or an engineering change.</strong> It is a descriptive comparison with documented limits.</li>
+</ul>
+</section>
+<section id="methods-and-evidence" class="level2">
+<h2 class="anchored" data-anchor-id="methods-and-evidence">Methods and evidence</h2>
+<ul>
+<li><a href="../../projects/chicago-road-safety/methods.html">Methods &amp; Data</a>: sample flow, definitions, spatial settings, diagnostics and rerun steps</li>
+<li><a href="../../assets/chicago-road-safety/files/analysis_protocol.txt">Analysis protocol</a> for the weather study</li>
+<li><a href="../../assets/chicago-road-safety/files/source_files.csv">Source files with SHA-256 hashes</a> and <a href="../../assets/chicago-road-safety/files/renv-lock.json">R package lock file</a></li>
+<li>Summary data: <a href="../../assets/chicago-road-safety/data/community_metrics.json">community metrics</a>, <a href="../../assets/chicago-road-safety/data/spatial_results.csv">grid cluster results</a>, <a href="../../assets/chicago-road-safety/data/weather_results.json">weather results</a></li>
+<li><a href="https://github.com/snuuym/portfolio">Analysis source code</a> on GitHub</li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+        const codeEl = trigger.previousElementSibling.cloneNode(true);
+        for (const childEl of codeEl.children) {
+          if (isCodeAnnotation(childEl)) {
+            childEl.remove();
+          }
+        }
+        return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Built with Quarto. Source data: City of Chicago Data Portal.</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

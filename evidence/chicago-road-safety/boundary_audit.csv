@@ -1,0 +1,8 @@
+item,value
+city_area_km2,598.808672340489
+community_union_area_km2,597.698415339978
+city_minus_union_km2,1.60085938521473
+union_minus_city_km2,0.490602381108317
+overlap_pieces,316
+crs_epsg,26916
+crs_units,metre

@@ -1,0 +1,36 @@
+project:
+  type: website
+  output-dir: docs
+  render:
+    - index.qmd
+    - projects/index.qmd
+    - projects/chicago-road-safety/index.qmd
+    - projects/chicago-road-safety/methods.qmd
+  resources:
+    - assets/js
+    - assets/vendor
+    - assets/chicago-road-safety/data
+    - assets/chicago-road-safety/files
+    - assets/chicago-road-safety/figures
+    - assets/chicago-road-safety/cover.png
+website:
+  title: "Data Analysis Portfolio"
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+      - href: projects/index.qmd
+        text: Projects
+      - href: projects/chicago-road-safety/index.qmd
+        text: Chicago Road Safety
+      - href: projects/chicago-road-safety/methods.qmd
+        text: Methods & Data
+  page-footer: "Built with Quarto. Source data: City of Chicago Data Portal."
+format:
+  html:
+    theme: [cosmo, assets/css/site.scss]
+    toc: true
+    toc-depth: 2
+    lang: en
+execute:
+  echo: false

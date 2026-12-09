@@ -1,0 +1,34 @@
+project: chicago-road-safety
+analysis_version: "1.0.0"
+files:
+  crashes: "Traffic_Crashes_-_Crashes_20251102.csv"
+  crashes_clean_legacy: "crashes_clean.csv"
+  city_boundary: "City_Boundary.geojson"
+  community_shp: "Boundaries/geo_export_ab230d3e-f53e-4ff3-abda-16860a15875a.shp"
+  community_csv: "Boundaries_-_Community_Areas_20251102.csv"
+window:
+  start: "2018-01-01 00:00:00"
+  end_exclusive: "2025-01-01 00:00:00"
+  tz: "America/Chicago"
+  years: [2018, 2019, 2020, 2021, 2022, 2023, 2024]
+  default_year: 2024
+crs:
+  geographic: 4326
+  projected: 26916
+metrics:
+  small_sample_threshold: 100
+spatial:
+  cell_size_m: 1000
+  neighbour_factor: 1.5
+  nsim: 9999
+  seed: 504
+  alpha: 0.05
+  sensitivity_cell_sizes_m: [500, 2000]
+  recent_years: [2022, 2023, 2024]
+weather:
+  treated: "RAIN"
+  control: "CLEAR"
+  trim_quantiles: [0.01, 0.99]
+  bootstrap_reps: 500
+  seed: 2024
+  smd_target: 0.1

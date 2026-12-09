@@ -1,0 +1,11 @@
+---
+title: "Projects"
+toc: false
+---
+
+::: {.project-card}
+### [Chicago Road Safety: Spatial Patterns and Weather Analysis](chicago-road-safety/index.qmd)
+<p class="project-meta">Solo redo of a school project · Data: City of Chicago traffic crashes, 2018–2024 · Tools: R, Quarto, Leaflet</p>
+Where do recorded crashes and severe-injury crashes cluster, and how does the severe share differ between rainy and clear conditions?
+<span class="tag">Spatial</span><span class="tag">IPW</span><span class="tag">Dashboard</span>
+:::

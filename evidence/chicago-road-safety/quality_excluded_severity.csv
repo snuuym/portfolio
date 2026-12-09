@@ -1,0 +1,3 @@
+grp,n,severe_share_known,unknown_share
+included (crashes_spatial),762138,0.0189,0.0023
+excluded (no valid location),6651,0.0157,0.0023

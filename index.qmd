@@ -1,0 +1,17 @@
+---
+title: "Data Analysis Portfolio"
+toc: false
+---
+
+Spatial analysis, causal-inference design and decision-oriented visualization, built from public data with reproducible code.
+
+## Featured project
+
+::: {.project-card}
+### [Chicago Road Safety: Spatial Patterns and Weather Analysis](projects/chicago-road-safety/index.qmd)
+<p class="project-meta">2018–2024 · 762,138 geolocated crash records · R, sf, spdep, WeightIt, Quarto, Leaflet</p>
+An interactive community-area explorer, a Getis-Ord Gi* hotspot analysis with sensitivity checks, and a rain-versus-clear study that reports its identification limits instead of overstating them.
+<span class="tag">Spatial statistics</span><span class="tag">Causal design</span><span class="tag">Interactive map</span>
+:::
+
+[All projects →](projects/index.qmd)

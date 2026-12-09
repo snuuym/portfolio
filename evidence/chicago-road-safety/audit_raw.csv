@@ -1,0 +1,18 @@
+item,value
+n_rows,998397
+n_unique_id,998397
+n_id_na,0
+n_duplicate_id_rows,0
+n_date_unparsed,0
+date_min,2013-03-03 16:48:00
+date_max,2025-11-01 02:55:00
+n_in_window,768789
+n_window_coord_na,6017
+n_window_coord_zero,44
+n_window_severity_unknown,1772
+n_fatal_negative,0
+n_incap_negative,0
+n_fatal_nonnumeric,0
+n_incap_nonnumeric,0
+n_total_inj_less_than_fatal_plus_incap,0
+n_speed_gt_80_or_eq0,7824

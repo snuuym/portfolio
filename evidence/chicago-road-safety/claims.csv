@@ -1,0 +1,23 @@
+claim_id,text,source,filter,value,display
+C01,crashes in 2018-2024 window,evidence/sample_flow.csv,crashes_core,768789,"768,789"
+C02,crashes in spatial population,evidence/sample_flow.csv,crashes_spatial,762138,"762,138"
+C03,severe crashes (spatial pop.),community_metrics 2018-2024,sum severe_crash_count,14339,"14,339"
+C04,known-severity crashes,community_metrics 2018-2024,sum severity_known_count,760381,"760,381"
+C05,unknown-severity crashes,community_metrics 2018-2024,sum severity_unknown_count,1757,"1,757"
+C06,Austin crash count,community_metrics 2018-2024,AUSTIN,36635,"36,635"
+C07,Austin severe crashes,community_metrics 2018-2024,AUSTIN,764,764
+C08,Burnside severe share,community_metrics 2018-2024,"BURNSIDE, known>=100",0.0369230769230769,3.7%
+C09,Beverly severe share,community_metrics 2018-2024,BEVERLY,0.00957746478873239,1.0%
+C10,high-value Gi* cells (1 km main),spatial_run_summary.csv,main_1000_2018-2024,63,63
+C11,recent window retains main high area,spatial_stability.csv,sens_1000_2022-2024,0.899265477439664,90%
+C12,500 m retains main high area,spatial_stability.csv,sens_500_2018-2024,0.445960125918153,45%
+C13,rain severe share %,weather_group_counts.csv,RAIN,0.0220936833545576,2.21
+C14,clear severe share %,weather_group_counts.csv,CLEAR,0.0197444539041391,1.97
+C15,raw diff pp,weather_effects.csv,main,0.234922945041844,+0.23
+C16,adjusted diff pp,weather_effects.csv,main,0.0646532256123517,+0.06
+C17,adjusted CI low,weather_effects.csv,main,-0.0615170301335904,-0.06
+C18,adjusted CI high,weather_effects.csv,main,0.204070315875326,+0.20
+C19,2018-2019 adjusted diff pp,weather_effects.csv,period_2018_2019,0.50884019043248,+0.51
+C20,2022-2024 adjusted diff pp,weather_effects.csv,period_2022_2024,-0.165903875844458,-0.17
+C21,max weighted |SMD|,weather_balance.csv,all covariates,0.0263520859115931,0.026
+C22,ESS ratio rain %,weather_weight_diagnostics.csv,RAIN,0.856873641923103,86

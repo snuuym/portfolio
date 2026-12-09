@@ -1,0 +1,128 @@
+---
+title: "Chicago Road Safety: Spatial Patterns and Weather Analysis"
+subtitle: "Where recorded crashes and severe-injury crashes cluster, and what a rain-versus-clear comparison can and cannot say"
+toc: true
+page-layout: article
+---
+
+```{r setup}
+library(jsonlite); library(data.table)
+D <- "../../assets/chicago-road-safety/data/"; E <- "../../evidence/chicago-road-safety/"
+wr <- fromJSON(paste0(D, "weather_results.json")); flow <- fread(paste0(E, "sample_flow.csv"))
+stopifnot("天气状态不是 A：本页文字按状态 A 撰写，须按提案 6.4 改写后再渲染" = wr$interpretation_status == "A")
+cm <- as.data.table(fromJSON(paste0(D, "community_metrics.json"))$rows)
+we <- fread(paste0(E, "weather_effects.csv")); stab <- fread(paste0(E, "spatial_stability.csv")); sm <- fread(paste0(E, "spatial_run_summary.csv"))
+nm <- as.data.table(fromJSON(paste0(D, "communities.geojson"))$features$properties); cm <- merge(cm, nm, by = "community_id")
+a <- cm[period == "2018-2024"]; n_sp <- flow[grepl("crashes_spatial", step), n]; n_core <- flow[grepl("crashes_core", step), n]
+n_sev <- sum(a$severe_crash_count); n_known <- sum(a$severity_known_count); f <- function(x) format(round(x), big.mark = ",")
+pp <- function(x) sprintf("%+.2f", x); m1 <- we[scenario == "main"]
+s <- function(id) we[scenario == id]
+mh <- sm[run_id == "main_1000_2018-2024"]; st <- function(id) stab[run_id == id]
+boot_note <- if ("boot_nonconverged" %in% names(we)) sprintf("%d resamples used; %d errors, %d non-converged, %d non-finite", we$boot_ok[1], we$boot_errors[1], we$boot_nonconverged[1], we$boot_nonfinite[1]) else
+  "500 bootstrap resamples; none raised an error, but convergence was not recorded for each fit"
+n_unk <- sum(a$severity_unknown_count); top_c <- a[which.max(crash_count), community_name]
+bs <- a[community_name == "BURNSIDE"]; bv <- a[community_name == "BEVERLY"]
+```
+
+<p class="project-meta">Data: City of Chicago Traffic Crashes (snapshot 2025-11-02), crashes 2018–2024 · Tools: R (sf, spdep, WeightIt), Quarto, Leaflet · Solo redo of a school project</p>
+
+::: {.summary-box}
+**The question.** Where in Chicago should a safety team look first for crashes with fatal or incapacitating injuries, and do recorded crashes differ in severity between rain and clear weather?
+
+**My work.** In this solo redo of a school project I rebuilt the data from raw records, tested for severe-crash clusters with sensitivity checks, designed and diagnosed a rain-versus-clear comparison, and built an interactive map.
+
+**Main finding.** Severe crashes cluster on the West Side, downtown and part of the South Side; after adjustment, the rain–clear difference in severe share is small and not distinguishable from zero.
+:::
+
+## Questions
+
+1. How are recorded crashes, and crashes with a fatal or incapacitating injury, distributed across Chicago?
+2. Do severe crashes form local clusters, and do those clusters survive changes of grid size, time window and boundary handling?
+3. Among recorded crashes, how does the share of severe crashes differ between rain and clear weather after adjusting for observed differences, and what stays unidentified?
+4. For a team choosing where to investigate first, what do volume, severe count and severe share each say?
+
+## Data and scope
+
+The data are crashes recorded by the Chicago Police Department within its jurisdiction. They describe *recorded* crashes, not all road use. The window is 2018-01-01 to 2024-12-31 (local crash time): [`r f(n_core)`]{data-claim="C01"} crashes. Records without valid coordinates, outside the city boundary, or outside every community area are dropped, leaving [`r f(n_sp)`]{data-claim="C02"} (`r sprintf("%.1f", 100*n_sp/n_core)`%). Every map and ranking uses this population.
+
+A **severe crash** has at least one fatal or incapacitating injury. Towing is not treated as severity. Of the `r f(n_sp)` crashes, [`r f(n_sev)`]{data-claim="C03"} are severe, [`r f(n_known)`]{data-claim="C04"} have a known severity, and [`r f(n_unk)`]{data-claim="C05"} have unknown severity; unknown is never counted as "not severe".
+
+This is a redo of a school project, done this time as solo work, starting again from the raw file. Several earlier choices were replaced: a strict city-boundary clip, a 1 km grid measured in metres, a fatal/incapacitating outcome instead of "injury or tow", and an explicit identification analysis for weather. Details are on the [Methods & Data](methods.qmd) page.
+
+## Key findings
+
+- **Volume and severity rank differently.** Austin has the most crashes ([`r f(a[community_name==top_c, crash_count])`]{data-claim="C06"}) and the most severe crashes ([`r f(a[community_name==top_c, severe_crash_count])`]{data-claim="C07"}). Among community areas with at least 100 known-severity crashes, the highest severe shares are in Burnside ([`r sprintf("%.1f", 100*bs$severe_share)`%]{data-claim="C08"}, `r f(bs$severity_known_count)` crashes) and Oakland; the lowest is in Beverly ([`r sprintf("%.1f", 100*bv$severe_share)`%]{data-claim="C09"}).
+- **Severe crashes cluster in a few places.** On a 1 km grid, [`r mh$high`]{data-claim="C10"} of `r mh$n_cells` cells are high-value Gi* clusters (BH *q* < 0.05): a West Side belt (the Garfield Parks, Humboldt Park, Near West Side), a downtown belt (Loop, Near North Side) and a South Side group (Greater Grand Crossing, Chatham). The footprint is sensitive to grid size; the recent window reproduces [`r sprintf("%.0f", 100*st("sens_1000_2022-2024")$share_of_main_high_retained)`%]{data-claim="C11"} of the main high-value area.
+- **Rain shows a small raw difference that mostly disappears after adjustment.** Rain crashes are severe [`r sprintf("%.2f", 100*wr$events_rain/wr$n_rain)`]{data-claim="C13"}% of the time against [`r sprintf("%.2f", 100*wr$events_clear/wr$n_clear)`]{data-claim="C14"}% for clear, a raw gap of [`r pp(m1$raw_diff_pp)`]{data-claim="C15"} percentage points (95% CI `r pp(m1$raw_ci_low)` to `r pp(m1$raw_ci_high)`). After IPW the gap is [`r pp(m1$adj_diff_pp)`]{data-claim="C16"} pp ([`r pp(m1$adj_ci_low)`]{data-claim="C17"} to [`r pp(m1$adj_ci_high)`]{data-claim="C18"}), which includes zero. The sign differs between 2018–2019 ([`r pp(s("period_2018_2019")$adj_diff_pp)`]{data-claim="C19"} pp) and 2022–2024 ([`r pp(s("period_2022_2024")$adj_diff_pp)`]{data-claim="C20"} pp).
+
+## Community explorer
+
+Choose a year and a metric, then click a community on the map, pick one from the list, or select a row in the ranking table. The default is 2024 crash counts.
+
+<link rel="stylesheet" href="../../assets/vendor/leaflet/leaflet.css">
+<div id="explorer" data-base="../../assets/chicago-road-safety/data/">
+<div class="controls">
+<div><label for="ex-period">Period</label><select id="ex-period"><option value="2024">2024</option></select></div>
+<fieldset><legend>Metric</legend>
+<label><input type="radio" name="ex-metric" value="crash_count" checked> Total crashes</label>
+<label><input type="radio" name="ex-metric" value="severe_crash_count"> Severe crashes</label>
+<label><input type="radio" name="ex-metric" value="severe_share"> Severe share</label></fieldset>
+<div><label for="ex-community">Community area</label><select id="ex-community"><option value="">None selected</option></select></div>
+<button type="button" class="reset" id="ex-reset">Reset</button>
+</div>
+<h4 id="ex-title"></h4><p id="ex-unit"></p>
+<p id="ex-error" role="alert" hidden></p>
+<div class="layout"><div><div id="ex-map" aria-label="Map of Chicago community areas"></div><div id="ex-legend"></div></div>
+<div><div id="ex-summary" aria-live="polite"></div><table id="ex-ranking"></table><p id="ex-note"></p></div></div>
+<div id="ex-fallback"><img src="../../assets/chicago-road-safety/figures/v01_fallback_2024_crashes.png" alt="Static map of Chicago community areas shaded by 2024 crash count; the Near West Side, Austin, Near North Side and Loop have the most crashes." style="max-width:420px"></div>
+</div>
+<script src="../../assets/vendor/leaflet/leaflet.js"></script>
+<script src="../../assets/js/chicago-explorer.js"></script>
+
+Ratios use only crashes with known severity as the denominator; for multi-year periods they are recomputed from summed counts. Counts are not adjusted for traffic volume, population or road length, so a high count does not mean a higher risk per trip.
+
+## Spatial clustering
+
+![Severe-crash hot spots from a Getis-Ord Gi* analysis on a 1 km grid, 2018–2024. Three red high-value areas lie on the West Side, downtown and the South Side; blue low-value areas lie at the O'Hare and far southeast edges.](../../assets/chicago-road-safety/figures/v02_gistar_main.png){#fig-gi}
+
+The statistic is Gi* on severe-crash counts per 1 km cell, with neighbours within 1.5 km and 9,999 conditional permutations. Two-sided *p*-values are adjusted with Benjamini–Hochberg across `r mh$n_testable` testable cells. Because the statistic describes where severe-crash *counts* are unusually high, it reflects crash burden: it is not exposure-adjusted risk, and it does not identify why crashes occur there. "No significant cluster" does not mean safe.
+
+![Five small maps showing the same cluster analysis with 500 m, 1 km and 2 km grids, a 2022–2024 window and boundary cells dropped.](../../assets/chicago-road-safety/figures/v03_sensitivity.png){#fig-sens}
+
+The West Side–downtown and South Side clusters appear under every specification, but their footprint changes (@fig-sens). The 2 km grid merges the West Side and downtown into one block; the 500 m grid fragments them. Only [`r sprintf("%.0f", 100*st("sens_500_2018-2024")$share_of_main_high_retained)`%]{data-claim="C12"} of the main high-value area stays high at 500 m, so fine-grained claims about specific blocks are not supported by this analysis. Dropping boundary cells removes many high-value cells along the lake shore, which explains part of that comparison's lower overlap.
+
+## Weather: rain versus clear
+
+The comparison is rain against clear weather only; snow, fog, cloud and unknown weather are excluded rather than merged. Weather is the category the reporting officer recorded, so some crashes may be misclassified. The outcome is the severe-crash share. Covariates, method and sensitivity checks were [written down](../../assets/chicago-road-safety/files/analysis_protocol.txt) before any adjusted estimate, although the unadjusted shares had already been seen.
+
+![Directed graph. Place, season, weekday, hour, speed limit and road type (X) affect rain (T) and injury (Y); T affects Y. Crash occurrence and recording (S) is affected by T, X, Y and unobserved factors U.](../../assets/chicago-road-safety/figures/dag.png){#fig-dag}
+
+Only recorded crashes (S = 1) are observed (@fig-dag). If rain changes how many crashes happen or get recorded, comparing rain and clear *within* crashes can be biased, and weighting on observed covariates cannot remove that. Traffic volume and driver behaviour are not in the data. The strongest defensible reading is therefore an **adjusted association within recorded crashes**, not the effect of rain on injury.
+
+Weights come from a logistic propensity model for rain (community area, year, month, weekday, hour band, speed-limit band, trafficway type) with inverse-probability (ATE) weights.
+
+![Density of estimated probability of rain for rain and clear crashes; the two distributions overlap across the whole range.](../../assets/chicago-road-safety/figures/v05_overlap.png){#fig-ps}
+
+![Dot plot of the largest standardized mean difference per covariate before and after weighting; all weighted values are below the 0.1 target.](../../assets/chicago-road-safety/figures/v06_balance.png){#fig-bal}
+
+Diagnostics passed the pre-set criteria: the two groups overlap (@fig-ps), every covariate is balanced to a standardized difference of at most [`r sprintf("%.3f", wr$diagnostics$max_abs_smd_weighted)`]{data-claim="C21"} after weighting (@fig-bal), and the effective sample size is [`r sprintf("%.0f", 100*wr$diagnostics$ess_ratio_rain)`]{data-claim="C22"}% (rain) and `r sprintf("%.0f", 100*wr$diagnostics$ess_ratio_clear)`% (clear) of the actual sample. Passing these checks shows balance on the *measured* covariates, not absence of confounding.
+
+![Point-and-interval chart of rain-minus-clear differences in severe-crash share, in percentage points: raw, adjusted, trimmed, complete records, 2018–2019 and 2022–2024.](../../assets/chicago-road-safety/figures/v07_effects.png){#fig-eff}
+
+The adjusted difference is `r pp(m1$adj_diff_pp)` pp with a date-clustered 95% interval from `r pp(m1$adj_ci_low)` to `r pp(m1$adj_ci_high)` (@fig-eff; the propensity model is re-estimated in each resample; `r boot_note`). Trimming weights or keeping only complete records changes little. By period the picture reverses: higher severe share in rain in 2018–2019, and a lower, imprecise estimate in 2022–2024. The data do not show a stable rain effect on the severe share.
+
+<div class="callout-limit">**What this does not show.** It does not show that rain makes crashes more or less severe, how many severe crashes dry weather would avoid, or anything about all trips. Answering those needs exposure data and non-crash time periods, which are outside this dataset.</div>
+
+## Decision implications
+
+- **For targeting investigation, use more than one lens.** Volume (Austin, Near West Side, Near North Side) and severe share (Burnside, Oakland, the Garfield Parks) point to different places; the Gi* clusters add a spatial view that is not tied to community boundaries.
+- **Treat clusters as a screening layer.** Combine them with road, speed and exposure data before recommending an intervention.
+- **Do not use the weather result to prioritise a place or an engineering change.** It is a descriptive comparison with documented limits.
+
+## Methods and evidence
+
+- [Methods & Data](methods.qmd): sample flow, definitions, spatial settings, diagnostics and rerun steps
+- [Analysis protocol](../../assets/chicago-road-safety/files/analysis_protocol.txt) for the weather study
+- [Source files with SHA-256 hashes](../../assets/chicago-road-safety/files/source_files.csv) and [R package lock file](../../assets/chicago-road-safety/files/renv-lock.json)
+- Summary data: [community metrics](../../assets/chicago-road-safety/data/community_metrics.json), [grid cluster results](../../assets/chicago-road-safety/data/spatial_results.csv), [weather results](../../assets/chicago-road-safety/data/weather_results.json)
+- [Analysis source code](https://github.com/snuuym/portfolio) on GitHub
